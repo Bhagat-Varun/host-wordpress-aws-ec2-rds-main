@@ -1,0 +1,49 @@
+sudo yum update -y
+
+sudo yum install -y httpd
+
+sudo service httpd start
+
+sudo amazon-linux-extras install php8.2 -y
+
+sudo amazon-linux-extras install mariadb10.5 -y
+
+sudo systemctl start mariadb
+
+sudo service mariadb status
+
+cd ~
+
+pwd
+
+wget https://wordpress.org/latest.tar.gz
+
+ls
+
+tar -xzf latest.tar.gz
+
+mysql -h YOUR-RDS-ENDPOINT-ID -u admin -p YOUR-RDS-PASSWORD
+
+show databases;
+
+sudo cp -r wordpress/* /var/www/html/
+
+sudo usermod -a -G apache ec2-user
+
+sudo chown -R ec2-user:apache /var/www
+
+sudo chmod 2775 /var/www && find /var/www -type d -exec sudo chmod 2775 {} \;
+
+find /var/www -type f -exec sudo chmod 0664 {} \;
+
+cd /var/www/html
+
+cp wp-config-sample.php wp-config.php
+
+nano wp-config.php
+
+cat wp-config.php
+
+sudo vim /etc/httpd/conf/httpd.conf
+
+sudo systemctl restart httpd
